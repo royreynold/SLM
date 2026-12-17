@@ -1,0 +1,19 @@
+/target/
+
+# Large/private data and generated model artifacts belong in approved storage.
+/datasets/**/*
+!/datasets/README.md
+!/datasets/manifests/
+!/datasets/manifests/README.md
+/checkpoints/**/*
+!/checkpoints/README.md
+*.safetensors
+*.gguf
+*.bin
+
+# Local experiment outputs and credentials.
+/runs/
+.env
+.env.*
+!.env.example
+*.log
