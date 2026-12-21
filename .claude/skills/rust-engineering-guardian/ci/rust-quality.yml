@@ -1,0 +1,36 @@
+name: Rust Quality Guardian
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  guardian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Run TODO authorization
+        if: github.event_name == 'pull_request'
+        run: |
+          TASK_ID=$(printf '%s' '${{ github.event.pull_request.title }}' | grep -oE '[A-Z]+-[0-9]+' | head -n 1)
+          if [ -z "$TASK_ID" ]; then
+            echo "BLOCKED: pull request title does not contain a task ID"
+            exit 2
+          fi
+          bash .claude/skills/rust-engineering-guardian/scripts/check-todo.sh \
+            --todo tasks/TODO.md \
+            --task "$TASK_ID"
+      - name: Run Rust quality gate
+        run: bash .claude/skills/rust-engineering-guardian/scripts/check-rust.sh .
+      - name: Run tests
+        run: bash .claude/skills/rust-engineering-guardian/scripts/run-tests.sh .
+      - name: Run security checks
+        run: bash .claude/skills/rust-engineering-guardian/scripts/check-security.sh .
