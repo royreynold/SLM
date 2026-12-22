@@ -1,7 +1,7 @@
 # Current state
 
-**Last updated:** 2026-12-17  
-**Project stage:** foundation scaffold verified on stable Rust 1.100.1 (Windows x64 MSVC).
+**Last updated:** 2026-12-22
+**Project stage:** foundation scaffold verified on stable Rust 1.100.1 (Windows x64 MSVC); CORE-001 and CORE-002 are complete; CORE-003 is in progress.
 
 ## Implemented
 
@@ -23,4 +23,4 @@ No tensor operations, tokenizer, model, dataset loader, training, checkpoints, i
 
 ## Next task
 
-Start **CORE-001**: compare tensor/autodiff backends and document a small benchmark and ADR before adding an ML framework dependency.
+Continue **CORE-003**: implement Candle-backed tensor primitives with shape/error tests and CPU reference checks.
