@@ -17,7 +17,9 @@ This is a proposed Rust-first decomposition, not an implemented model. The handb
 | `unillm-inference` | Loading and generation, CPU baseline | Make network requests as an implicit fallback |
 | `unillm-cli` | User-facing orchestration | Reimplement crate logic |
 
-The table describes intended layering, not current Cargo dependencies. Crates remain dependency-free until their APIs need an actual dependency; this avoids unused dependencies and keeps the initial scaffold honest.
+The table describes intended layering. `unillm-tensor` currently adapts Candle 0.11.1 for CPU device selection, checked 2D matrix multiplication, and exact-shape addition. Other crates remain dependency-free until their APIs need dependencies.
+
+The tensor operations reject unsupported ranks and incompatible shapes before calling the backend. The CPU reference tests are deterministic; the adapter does not yet implement model layers, autodiff policy, or accelerator selection.
 
 ## Decisions to validate
 

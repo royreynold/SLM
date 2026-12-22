@@ -21,7 +21,7 @@ Statuses: `Not started`, `In progress`, `Blocked`, `Done`. Priority is `P0` (fou
   Acceptance: compare at least Candle and Burn for required operations, autodiff, platform/backend support, license, maintenance, and build footprint; run and document a small benchmark; approve an ADR before adding a framework dependency.
 - [x] **CORE-002 — Define shared errors and model configuration** · Priority: P1 · Dependencies: CORE-001 · Status: Done · Module: `unillm-core`, `unillm-model` · Docs: [model design](../docs/MODEL_DESIGN.md)
   Acceptance: typed validation rejects invalid dimensions; parameter count is tested and its embedding assumptions documented; proposed config is not represented as final without approval.
-- [ ] **CORE-003 — Implement tensor primitives** · Priority: P1 · Dependencies: CORE-001 · Status: In progress · Module: `unillm-tensor` · Docs: [architecture](../docs/ARCHITECTURE.md)
+- [x] **CORE-003 — Implement tensor primitives** · Priority: P1 · Dependencies: CORE-001 · Status: Done · Module: `unillm-tensor` · Docs: [architecture](../docs/ARCHITECTURE.md)
   Acceptance: selected backend adapter has shape/error tests and deterministic CPU reference checks for approved operations.
 
 ## Phase 3 — Tokenization
