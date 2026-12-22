@@ -1,3 +1,3 @@
 # In progress
 
-- **CORE-003** — implement selected-backend tensor primitives with shape/error tests and deterministic CPU reference checks.
+No task is currently in progress. The next unblocked task is **TOK-001** in [`TODO.md`](TODO.md).

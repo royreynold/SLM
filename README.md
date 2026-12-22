@@ -12,7 +12,7 @@ The handbook proposes an initial model target below one billion parameters (appr
 
 ## Why Rust?
 
-Rust is the primary language for model, tokenizer, training, inference, and supporting systems because it offers explicit memory ownership, strong compile-time guarantees, and native binaries suited to resource-conscious cross-platform software. Rust does not by itself provide an ML framework or guarantee model quality or speed. The project will evaluate Rust-native tensor/autodiff options (including Candle and Burn) against a small prototype before selecting a backend. No ML framework is selected or pulled in yet.
+Rust is the primary language for model, tokenizer, training, inference, and supporting systems because it offers explicit memory ownership, strong compile-time guarantees, and native binaries suited to resource-conscious cross-platform software. Rust does not by itself provide an ML framework or guarantee model quality or speed. Candle 0.11.1 is the approved tensor/autodiff backend following a Candle/Burn CPU comparison and ADR-001; the current adapter is limited to basic CPU tensor operations.
 
 ## Architecture at a glance
 
@@ -35,7 +35,7 @@ The handbook's important principles remain: document dataset provenance and perm
 | Component | Workspace crate | Current state |
 |---|---|---|
 | Shared types and errors | `unillm-core` | Scaffold |
-| Tensor and math backend | `unillm-tensor` | Scaffold; backend undecided |
+| Tensor and math backend | `unillm-tensor` | Candle 0.11.1 adapter; basic CPU operations only |
 | Tokenizer | `unillm-tokenizer` | Scaffold |
 | Model architecture | `unillm-model` | Scaffold; proposed decoder-only Transformer |
 | Dataset handling | `unillm-dataset` | Scaffold; data approval required |
@@ -48,7 +48,7 @@ The handbook's important principles remain: document dataset provenance and perm
 | Area | Initial direction |
 |---|---|
 | Language / build | Stable Rust, Rust 2024 edition, Cargo workspace |
-| Tensor/autodiff | Evaluate Candle and Burn; no backend dependency selected |
+| Tensor/autodiff | Candle 0.11.1 approved; CPU baseline only |
 | Model proposal | Decoder-only Transformer; dimensions are not frozen |
 | Checkpoints | Safetensors is the handbook proposal; validate backend support |
 | Inference interchange | GGUF is a proposed target; validate architecture compatibility |

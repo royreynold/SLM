@@ -1,11 +1,13 @@
 # Current state
 
 **Last updated:** 2026-12-22
-**Project stage:** foundation scaffold verified on stable Rust 1.100.1 (Windows x64 MSVC); CORE-001 and CORE-002 are complete; CORE-003 is in progress.
+**Project stage:** foundation and core tensor primitives verified on stable Rust 1.100.1 (Windows x64 MSVC); CORE-001 through CORE-003 are complete.
 
 ## Implemented
 
 - Rust 2024 Cargo workspace, eight crate manifests, intended internal dependency graph, and minimal crate entry points.
+- Candle 0.11.1 CPU adapter with checked 2D matrix multiplication and exact-shape addition.
+- Shared typed errors and proposed model configuration validation/parameter counting.
 - README, Rust-specific engineering docs, proposed base-model config, phased task system, CI workflow, data/artifact policies, and agent handoff files.
 - Existing engineering handbook preserved unchanged.
 - Formatting, workspace check, workspace tests, and Clippy all pass. One CLI smoke test confirms the binary describes itself as a scaffold.
@@ -13,7 +15,7 @@
 
 ## Not implemented
 
-No tensor operations, tokenizer, model, dataset loader, training, checkpoints, inference, cloud service, or functional model CLI. No ML framework dependency is selected. Proposed architecture/config values are not approved.
+No tokenizer, model layers, dataset loader, training, checkpoints, inference, cloud service, or functional model CLI. Proposed architecture/config values are not approved.
 
 ## Important constraints
 
@@ -23,4 +25,4 @@ No tensor operations, tokenizer, model, dataset loader, training, checkpoints, i
 
 ## Next task
 
-Continue **CORE-003**: implement Candle-backed tensor primitives with shape/error tests and CPU reference checks.
+Start **TOK-001**: decide tokenizer algorithm, vocabulary lifecycle, normalization, reserved tokens, and compatibility tests in an ADR.
