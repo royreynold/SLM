@@ -2,7 +2,7 @@
 
 **A Rust-first project to research, train, and run a small language model.**
 
-> **Status: foundation only.** This repository currently contains documentation and a compilable Rust workspace scaffold. It does not yet implement a tokenizer, tensor engine, model, training loop, or inference engine. The architecture and model dimensions below remain proposals pending experiments and Architecture Decision Records (ADRs).
+> **Status: early foundation.** The Rust workspace has basic Candle CPU tensor operations and local hardware/profile inspection, but no tokenizer, model layers, training loop, model loader, or text generation. The architecture and model dimensions below remain proposals pending experiments and Architecture Decision Records (ADRs).
 
 ## Vision
 
@@ -82,7 +82,7 @@ The original handbook's PyTorch training and C++/llama.cpp runtime recommendatio
 
 - Install the current stable Rust toolchain with `rustup` (the repository requests the `rustfmt` and `clippy` components).
 - Git.
-- For native Windows/Linux/macOS builds, install the platform's standard C/build tools if a future dependency requires them. This scaffold has no external Rust dependencies.
+- For native Windows/Linux/macOS builds, install the platform's standard C/build tools if a dependency requires them. Candle and sysinfo are current external Rust dependencies.
 
 Check your installation:
 
@@ -102,13 +102,21 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-The CLI is only a scaffold:
+The CLI has a local hardware/profile inspection command; model commands remain unimplemented:
 
 ```sh
 cargo run -p unillm-cli
 ```
 
 No command currently trains or runs a model.
+
+To inspect local host resources and compute a conservative runtime profile:
+
+```sh
+cargo run -p unillm-cli -- hardware --profile ultra-low-memory
+```
+
+This reports OS/architecture, CPU count, and memory using local system APIs only. It does not perform inference or detect/enable GPUs; see [`docs/INFERENCE.md`](docs/INFERENCE.md).
 
 ## Development roadmap
 
