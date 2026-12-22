@@ -13,3 +13,12 @@ These are hypotheses, not a frozen specification. Before implementation is treat
 - approve a versioned configuration through an ADR.
 
 No model layer or checkpoint loader exists yet. The initial proposed values are recorded in `configs/model/base.toml`.
+
+## Parameter-count assumptions
+
+The shared `ModelConfig::parameter_count()` is a proposed arithmetic helper, not an approved architecture freeze.
+It assumes tied token and LM-head embeddings by default, no biases, RMSNorm scales on normalized widths,
+SwiGLU gate/up/down matrices, and an explicit intermediate width. The base proposed file currently
+records `intermediate_size = 2500`, producing 280,052,736 parameters with tied embeddings under these assumptions.
+Untied embeddings add one additional vocabulary-by-hidden matrix (32,768,000 parameters for 32,000 vocabulary
+and hidden size 1,024). Final dimensions and the exact count require model review before implementation.
