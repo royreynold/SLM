@@ -24,7 +24,7 @@ The tensor operations reject unsupported ranks and incompatible shapes before ca
 ## Decisions to validate
 
 1. Evaluate Candle and Burn (and any justified alternative) for required tensor ops, autodiff, training, inference, Windows/Linux/macOS support, accelerator support, licensing, and maintenance. Benchmark a small, reproducible prototype and record an ADR.
-2. Validate parameter count, tensor shapes, initialization, tokenizer special tokens, and conversion compatibility.
+2. Validate parameter count, tensor shapes, initialization, and conversion compatibility. The proposed tokenizer contract is recorded in [ADR-002](decisions/ADR-002-tokenizer-design.md); implementation and model compatibility remain unverified.
 3. Decide checkpoint and interchange formats only after proving the chosen architecture is supported. Safetensors and GGUF are handbook proposals, not current capabilities.
 4. Keep CPU as the portability baseline; add acceleration backends only with measurable benefits and tests.
 5. Keep offline inference self-contained. Cloud routing is opt-in and must never silently transmit prompts.

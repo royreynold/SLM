@@ -2,7 +2,7 @@
 
 ## Current task
 
-Complete CORE-003 after the approved Candle 0.11.1 backend decision.
+Complete **TOK-001**: decide tokenizer design and special tokens.
 
 ## Work completed in this session
 
@@ -10,6 +10,7 @@ Complete CORE-003 after the approved Candle 0.11.1 backend decision.
 - Completed **CORE-001** with a Candle/Burn benchmark and approved ADR.
 - Completed **CORE-002** with typed errors, validated dimensions, parameter arithmetic, and tests.
 - Completed **CORE-003** with checked matrix multiplication, exact-shape addition, and deterministic CPU/error tests.
+- Drafted **ADR-002** proposing byte-level BPE, an immutable content-addressed vocabulary lifecycle, identity normalization, fixed reserved-token behavior, and golden compatibility tests. The ADR is pending maintainer review; no tokenizer implementation or corpus training was added.
 
 ## Validation
 
@@ -25,8 +26,8 @@ Not runnable in this Windows environment:
 
 ## Remaining work / exact next task
 
-Start **TOK-001**: decide tokenizer algorithm, vocabulary lifecycle, normalization, reserved tokens, and compatibility tests in an ADR.
+Review and accept **ADR-002** to complete TOK-001; then begin **TOK-002** implementation against its compatibility contract.
 
 ## Known limitations
 
-Most crates remain scaffold entry points; the tensor crate now has minimal operations. Tokenizer, model layers, data storage, formats, and platform priorities remain undecided.
+Most crates remain scaffold entry points; the tensor crate now has minimal operations. The tokenizer design is proposed but not accepted or implemented. Model layers, data storage, formats, and platform priorities remain undecided.
