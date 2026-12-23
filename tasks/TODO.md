@@ -26,7 +26,7 @@ Statuses: `Not started`, `In progress`, `Blocked`, `Done`. Priority is `P0` (fou
 
 ## Phase 3 — Tokenization
 
-- [ ] **TOK-001 — Decide tokenizer design and special tokens** · Priority: P1 · Dependencies: FND-005 · Status: Not started · Module: `unillm-tokenizer` · Docs: [model design](../docs/MODEL_DESIGN.md)  
+- [ ] **TOK-001 — Decide tokenizer design and special tokens** · Priority: P1 · Dependencies: FND-005 · Status: In progress · Module: `unillm-tokenizer` · Docs: [model design](../docs/MODEL_DESIGN.md), [ADR-002](../docs/decisions/ADR-002-tokenizer-design.md)
   Acceptance: ADR defines algorithm, vocabulary lifecycle, normalization, reserved tokens, and compatibility tests.
 - [ ] **TOK-002 — Implement vocabulary encoding and decoding** · Priority: P1 · Dependencies: TOK-001 · Status: Not started · Module: `unillm-tokenizer` · Docs: [model design](../docs/MODEL_DESIGN.md)  
   Acceptance: deterministic round-trip and edge-case tests cover Unicode, unknown inputs, special tokens, and versioned vocabularies.

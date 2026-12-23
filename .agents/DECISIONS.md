@@ -11,7 +11,7 @@
 ## Open decisions requiring ADRs
 
 - Tensor/autodiff framework: compare Candle, Burn, and alternatives.
-- Tokenizer algorithm, vocabulary, and special tokens.
+- Tokenizer algorithm, vocabulary lifecycle, normalization, and special tokens: proposed in [ADR-002](../docs/decisions/ADR-002-tokenizer-design.md), pending maintainer review and compatibility implementation.
 - Exact dimensions, embedding tying, parameter count, and model config schema.
 - Dataset and checkpoint storage/versioning; Safetensors support and GGUF compatibility.
 - Training/experiment tracking and managed compute.

@@ -1,7 +1,7 @@
 # Current state
 
-**Last updated:** 2026-12-22
-**Project stage:** foundation and core tensor primitives verified on stable Rust 1.100.1 (Windows x64 MSVC); CORE-001 through CORE-003 are complete.
+**Last updated:** 2026-12-23
+**Project stage:** foundation and core tensor primitives verified on stable Rust 1.100.1 (Windows x64 MSVC); CORE-001 through CORE-003 are complete. TOK-001 has a proposed tokenizer ADR pending maintainer review.
 
 ## Implemented
 
@@ -12,10 +12,11 @@
 - Existing engineering handbook preserved unchanged.
 - Formatting, workspace check, workspace tests, and Clippy all pass. One CLI smoke test confirms the binary describes itself as a scaffold.
 - Local Markdown paths and heading anchors verified across 32 Markdown files.
+- Proposed byte-level BPE, vocabulary lifecycle, normalization, reserved-token behavior, and golden compatibility contract in ADR-002; no tokenizer implementation or training data is approved.
 
 ## Not implemented
 
-No tokenizer, model layers, dataset loader, training, checkpoints, inference, cloud service, or functional model CLI. Proposed architecture/config values are not approved.
+No tokenizer implementation, model layers, dataset loader, training, checkpoints, inference, cloud service, or functional model CLI. Proposed architecture/config values are not approved.
 
 ## Important constraints
 
@@ -23,6 +24,6 @@ No tokenizer, model layers, dataset loader, training, checkpoints, inference, cl
 - Dataset contents and model artifacts must remain outside ordinary Git; rights/provenance/privacy approvals are mandatory.
 - Tensor framework, tokenizer details, final model dimensions, training infrastructure, and format compatibility remain open.
 
-## Next task
+## Current task
 
-Start **TOK-001**: decide tokenizer algorithm, vocabulary lifecycle, normalization, reserved tokens, and compatibility tests in an ADR.
+Complete **TOK-001** by reviewing/accepting ADR-002. Implement **TOK-002** only after that decision is accepted.

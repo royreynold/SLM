@@ -12,6 +12,8 @@ These are hypotheses, not a frozen specification. Before implementation is treat
 - run a small loss/generation prototype and publish results;
 - approve a versioned configuration through an ADR.
 
+The proposed byte-level BPE algorithm, vocabulary lifecycle, normalization, reserved tokens, and compatibility contract are recorded in [ADR-002](decisions/ADR-002-tokenizer-design.md). Its 32,000-entry vocabulary target does not approve or freeze the model's vocabulary dimension.
+
 No model layer or checkpoint loader exists yet. The initial proposed values are recorded in `configs/model/base.toml`.
 
 ## Parameter-count assumptions
